@@ -1,0 +1,2 @@
+/* WebUART reuses the shared cards/terminal from components.css. */
+.webuart .terminal-pane { min-height: calc(100vh - var(--topbar-h) - 36px); }

@@ -1,0 +1,36 @@
+.p42-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: calc(100vh - var(--topbar-h));
+    padding-bottom: 20px;
+    background-color: #f4f4f9;
+    color: #333;
+}
+
+.p42-page .content {
+    width: 90%;
+    max-width: 720px;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.p42-page .highlight { background: yellow; }
+.p42-page .highlight-pink { background: fuchsia; }
+
+.p42-page p,
+.p42-page li {
+    font-size: 15px;
+    text-align: left;
+}
+
+.p42-page img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 10px 0;
+}

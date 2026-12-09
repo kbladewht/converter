@@ -1,0 +1,74 @@
+.shortcuts-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: calc(100vh - var(--topbar-h));
+    padding: 0 12px 40px;
+}
+
+.shortcuts-page h1 {
+    color: #7ee787;
+    margin-bottom: 10px;
+    margin-top: 30px;
+}
+
+.shortcuts-page .subtitle {
+    color: #9da3ae;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.shortcuts-page .shortcut-table {
+    width: 90%;
+    max-width: 520px;
+    background: #22252b;
+    border-radius: 10px;
+    border: 1px solid #3a3f48;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.shortcuts-page .table-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 22px;
+    border-bottom: 1px solid #343942;
+    font-size: 15px;
+}
+
+.shortcuts-page .table-row:last-child {
+    border-bottom: none;
+}
+
+.shortcuts-page .table-row:nth-child(even) {
+    background: #292d34;
+}
+
+.shortcuts-page .key-combo {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 15px;
+    color: #f0f3f6;
+    background: #30353d;
+    padding: 4px 12px;
+    border-radius: 5px;
+    border: 1px solid #555d69;
+    white-space: nowrap;
+    min-width: 80px;
+    text-align: center;
+}
+
+.shortcuts-page .key-fn {
+    color: #7ee787;
+}
+
+.shortcuts-page .desc {
+    color: #e1e4e8;
+}
+
+.shortcuts-page .footer-note {
+    margin-top: 30px;
+    color: #8b949e;
+    font-size: 13px;
+}

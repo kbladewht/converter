@@ -1,0 +1,46 @@
+/* Receiver-only battery card styles. Shared styles live in components.css. */
+
+.battery-card .battery-body {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.battery-icon {
+    position: relative;
+    width: 48px;
+    height: 24px;
+    border: 2px solid var(--text-muted);
+    border-radius: 4px;
+    background: transparent;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+.battery-icon::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    top: 6px;
+    width: 4px;
+    height: 8px;
+    background: var(--text-muted);
+    border-radius: 0 2px 2px 0;
+}
+.battery-level {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.5s ease, background-color 0.5s ease;
+}
+.battery-percent {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+.battery-status {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+.battery-level.high { background: #2e7d32; }
+.battery-level.medium { background: #f9a825; }
+.battery-level.low { background: #d32f2f; }

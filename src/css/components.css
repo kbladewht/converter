@@ -53,8 +53,7 @@
     font-size: 12.5px; padding: 0 12px; cursor: pointer; transition: all .15s;
 }
 .cmd:hover { opacity: .9; transform: translateY(-1px); }
-.cmd-system { background: #343a42; }
-.cmd-channel { background: #1f6feb; }
+.cmd-system, .cmd-channel { background: #343a42; }
 .cmd-system:hover, .cmd-channel:hover, .btn-primary:hover { background: var(--primary-hover); }
 .cmd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .cmd-grid-channels { grid-template-columns: repeat(3, 1fr); }
@@ -95,8 +94,7 @@
 /* ============ Light theme overrides ============ */
 body.light-theme .terminal-bar,
 body.light-theme .sendbar { background: #f0f3f6; }
-body.light-theme .cmd-system { background: #57606a; }
-body.light-theme .cmd-channel { background: #0969da; }
+body.light-theme .cmd-system, body.light-theme .cmd-channel { background: #57606a; }
 body.light-theme .btn-ghost:hover { background: #eaeef2; }
 body.light-theme .sendbar #input { background: #ffffff; color: #24292f; border-color: #d0d7de; }
 body.light-theme .radio-pill:has(input:checked) { background: #ddf4ff; border-color: var(--primary); }

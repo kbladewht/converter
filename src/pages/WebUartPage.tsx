@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSerial } from "../hooks/useSerial";
+import { appendLogLine } from "../utils/log";
 
 const systemCommands = ["help", "reset", "dfu"];
 const channelCommands = [
@@ -22,17 +23,23 @@ function stripAnsi(text: string) {
 export default function WebUartPage() {
     const [log, setLog] = useState("");
     const [input, setInput] = useState("");
+    const [deviceId, setDeviceId] = useState("");
+    const [activated, setActivated] = useState(false);
     const logRef = useRef<HTMLTextAreaElement>(null);
 
     const appendLog = useCallback((text: string) => {
         const ts = new Date().toLocaleTimeString("zh-CN", { hour12: false });
-        setLog((previous) => `${previous}[${ts}] ${text}\n`);
+        setLog((previous) => appendLogLine(previous, `[${ts}] ${text}`));
     }, []);
 
     const onLine = useCallback((line: string) => {
         const clean = stripAnsi(line);
         if (!clean) return;
-        setLog((previous) => (previous.length > 2000 ? "" : previous) + clean + "\n");
+        const idMatch = clean.match(/device_id=([^\s]+)/);
+        if (idMatch) setDeviceId(idMatch[1]);
+        const activationMatch = clean.match(/activation=([^\s]+)/);
+        if (activationMatch) setActivated(activationMatch[1] === "active");
+        setLog((previous) => appendLogLine(previous, clean));
     }, []);
 
     const { connected, open, close, send } = useSerial(onLine);
@@ -54,11 +61,19 @@ export default function WebUartPage() {
         }
     };
 
-    const submitInput = () => {
-        const cmd = input.trim();
-        if (!cmd) return;
-        void runCommand(cmd);
+    const activate = () => {
+        const signature = input.trim();
+        if (!signature) return;
+        void runCommand(`ACTIVATE ${signature}`);
         setInput("");
+    };
+
+    const readDeviceId = () => {
+        if (!connected) {
+            alert("请先连接串口");
+            return;
+        }
+        void runCommand("ID");
     };
 
     const exportLog = () => {
@@ -87,6 +102,18 @@ export default function WebUartPage() {
                         onClick={() => (connected ? void close() : void open(true))}
                     >
                         {connected ? "断开串口" : "连接串口"}
+                    </button>
+                </section>
+
+                <section className="card">
+                    <div className="card-head">
+                        <span className="card-title">设备 ID</span>
+                    </div>
+                    <div className="device-id" title="激活设备 ID">
+                        {deviceId || "--"}
+                    </div>
+                    <button className="cmd cmd-system btn-block" onClick={readDeviceId}>
+                        获取设备 ID
                     </button>
                 </section>
 
@@ -145,21 +172,25 @@ export default function WebUartPage() {
                     value={log}
                     readOnly
                 />
-                <div className="sendbar">
-                    <input
-                        id="input"
-                        type="text"
-                        placeholder="输入命令后回车发送…"
-                        value={input}
-                        onChange={(event) => setInput(event.target.value)}
-                        onKeyDown={(event) => {
-                            if (event.key === "Enter") submitInput();
-                        }}
-                    />
-                    <button id="send" className="btn btn-primary" onClick={submitInput}>
-                        发送
-                    </button>
-                </div>
+                {activated ? (
+                    <div className="activation-banner">Activated</div>
+                ) : (
+                    <div className="sendbar">
+                        <input
+                            id="input"
+                            type="text"
+                            placeholder="输入激活签名后回车激活…"
+                            value={input}
+                            onChange={(event) => setInput(event.target.value)}
+                            onKeyDown={(event) => {
+                                if (event.key === "Enter") activate();
+                            }}
+                        />
+                        <button id="activate" className="btn btn-primary" onClick={activate}>
+                            激活
+                        </button>
+                    </div>
+                )}
             </main>
         </div>
     );

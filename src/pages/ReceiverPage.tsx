@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSerial } from "../hooks/useSerial";
+import { appendLogLine } from "../utils/log";
 
 const quickCommands = [
     { cmd: "nordic", label: "NORDIC 测试" },
@@ -24,7 +25,7 @@ export default function ReceiverPage() {
 
     const appendLog = useCallback((text: string) => {
         const ts = new Date().toLocaleTimeString("zh-CN", { hour12: false });
-        setLog((previous) => `${previous}[${ts}] ${text}\n`);
+        setLog((previous) => appendLogLine(previous, `[${ts}] ${text}`));
     }, []);
 
     const onLine = useCallback(
@@ -38,7 +39,7 @@ export default function ReceiverPage() {
 
             const clean = stripAnsi(line);
             if (!clean) return;
-            setLog((previous) => (previous.length > 2000 ? "" : previous) + clean + "\n");
+            setLog((previous) => appendLogLine(previous, clean));
         },
         [appendLog],
     );

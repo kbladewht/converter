@@ -16,6 +16,14 @@ body.light-theme .webuart .activation-banner {
     border-color: var(--border);
 }
 
+.webuart .cmd-active {
+    color: #81c784;
+}
+
+body.light-theme .webuart .cmd-active {
+    color: #2e7d32;
+}
+
 .webuart .device-id {
     margin-bottom: 10px;
     padding: 8px 10px;

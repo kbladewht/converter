@@ -12,6 +12,10 @@ const channelCommands = [
     { cmd: "channel ota", label: "OTA" },
     { cmd: "unpair", label: "删除配对" },
 ];
+const modeCommands = [
+    { cmd: "direct", label: "按键直通" },
+    { cmd: "mapping", label: "映射模式" },
+];
 
 function stripAnsi(text: string) {
     return text
@@ -25,6 +29,7 @@ export default function WebUartPage() {
     const [input, setInput] = useState("");
     const [deviceId, setDeviceId] = useState("");
     const [activated, setActivated] = useState(false);
+    const [mode, setMode] = useState<"direct" | "mapping" | null>(null);
     const logRef = useRef<HTMLTextAreaElement>(null);
 
     const appendLog = useCallback((text: string) => {
@@ -39,6 +44,10 @@ export default function WebUartPage() {
         if (idMatch) setDeviceId(idMatch[1]);
         const activationMatch = clean.match(/activation=([^\s]+)/);
         if (activationMatch) setActivated(activationMatch[1] === "active");
+        const modeMatch = clean.match(/mode=([^\s]+)/);
+        if (modeMatch && (modeMatch[1] === "direct" || modeMatch[1] === "mapping")) {
+            setMode(modeMatch[1]);
+        }
         setLog((previous) => appendLogLine(previous, clean));
     }, []);
 
@@ -129,6 +138,23 @@ export default function WebUartPage() {
                                 onClick={() => void runCommand(cmd)}
                             >
                                 {cmd.toUpperCase()}
+                            </button>
+                        ))}
+                    </div>
+                </section>
+
+                <section className="card">
+                    <div className="card-head">
+                        <span className="card-title">键盘模式</span>
+                    </div>
+                    <div className="cmd-grid">
+                        {modeCommands.map(({ cmd, label }) => (
+                            <button
+                                key={cmd}
+                                className={`cmd cmd-system ${mode === cmd ? "cmd-active" : ""}`}
+                                onClick={() => void runCommand(cmd)}
+                            >
+                                {label}
                             </button>
                         ))}
                     </div>

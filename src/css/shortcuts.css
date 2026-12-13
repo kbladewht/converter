@@ -72,3 +72,33 @@
     color: #8b949e;
     font-size: 13px;
 }
+
+body.light-theme .shortcuts-page h1 {
+    color: var(--text);
+}
+body.light-theme .shortcuts-page .subtitle,
+body.light-theme .shortcuts-page .footer-note {
+    color: var(--text-muted);
+}
+body.light-theme .shortcuts-page .shortcut-table {
+    background: var(--surface);
+    border-color: var(--border);
+    box-shadow: var(--shadow-md);
+}
+body.light-theme .shortcuts-page .table-row {
+    border-bottom-color: var(--border);
+}
+body.light-theme .shortcuts-page .table-row:nth-child(even) {
+    background: var(--surface-alt);
+}
+body.light-theme .shortcuts-page .key-combo {
+    color: var(--text);
+    background: #e9edf2;
+    border-color: #c8d1dc;
+}
+body.light-theme .shortcuts-page .key-fn {
+    color: var(--primary);
+}
+body.light-theme .shortcuts-page .desc {
+    color: var(--text);
+}

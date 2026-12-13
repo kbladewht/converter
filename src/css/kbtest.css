@@ -77,7 +77,7 @@ body {
    Top Navigation
 ===================================================== */
 
-.topbar {
+body:has(.kbtest-page) .topbar {
 
     position: sticky;
 
@@ -948,27 +948,31 @@ button.primary {
 
 body.light-theme {
 
-    --bg: #eef1f5;
+    --bg: #edf1f5;
 
     --keyboard: #ffffff;
 
-    --key: #e7ebf0;
+    --key: #e8edf3;
 
-    --key-top: #f3f5f8;
+    --key-top: #f4f6f8;
 
-    --border: #c5ccd6;
+    --border: #d8dee7;
 
-    --text: #202631;
+    --text: #1f2937;
 
-    --muted: #687384;
+    --muted: #64748b;
 
-    --tested-top: #8ea6bd;
+    --green: #334155;
 
-    --tested-mid: #7e96ae;
+    --green-dark: #334155;
 
-    --tested-bottom: #7089a2;
+    --tested-top: #7b8c9f;
 
-    --tested-border: #5f7892;
+    --tested-mid: #607185;
+
+    --tested-bottom: #475569;
+
+    --tested-border: #94a3b8;
 }
 
 body.light-theme {
@@ -1012,13 +1016,13 @@ body.light-theme .topnav a:hover {
 
 body.light-theme .topnav a.active {
 
-    color: #16633f;
+    color: #334155;
 
     background:
-        rgba(57, 217, 138, .12);
+        #eef2f6;
 
     border-color:
-        rgba(57, 217, 138, .3);
+        #cbd5e1;
 }
 
 body.light-theme .icon-btn {
@@ -1030,8 +1034,8 @@ body.light-theme .icon-btn {
     color: #303844;
 }
 
-body.light-theme select,
-body.light-theme button {
+body.light-theme .kbtest-page select,
+body.light-theme .kbtest-page button {
 
     background: #f0f2f5;
 
@@ -1040,11 +1044,27 @@ body.light-theme button {
     color: #202631;
 }
 
-body.light-theme button.primary {
+body.light-theme .kbtest-page button.primary {
 
-    background: #39c982;
+    background: #334155;
 
-    color: #062416;
+    color: #ffffff;
+
+    border-color: #334155;
+}
+
+body.light-theme .key.tested:not(.pressed):hover {
+
+    background:
+        linear-gradient(
+            145deg,
+            #8998aa 0%,
+            #718296 48%,
+            #56677a 100%
+        );
+
+    border-color:
+        #b0bcc9;
 }
 
 

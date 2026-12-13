@@ -177,7 +177,7 @@ body:has(.kbtest-page) .topbar {
    Navigation
 ===================================================== */
 
-.topnav {
+body:has(.kbtest-page) .topnav {
 
     display: flex;
 
@@ -188,7 +188,7 @@ body:has(.kbtest-page) .topbar {
     flex: 1;
 }
 
-.topnav a {
+body:has(.kbtest-page) .topnav a {
 
     display: flex;
 
@@ -216,7 +216,7 @@ body:has(.kbtest-page) .topbar {
         border-color .15s ease;
 }
 
-.topnav a:hover {
+body:has(.kbtest-page) .topnav a:hover {
 
     color: #edf2f7;
 
@@ -227,7 +227,7 @@ body:has(.kbtest-page) .topbar {
         rgba(255, 255, 255, .06);
 }
 
-.topnav a.active {
+body:has(.kbtest-page) .topnav a.active {
 
     color: #ffffff;
 
@@ -1001,12 +1001,12 @@ body.light-theme .brand-name {
     color: #202631;
 }
 
-body.light-theme .topnav a {
+body.light-theme:has(.kbtest-page) .topnav a {
 
     color: #687384;
 }
 
-body.light-theme .topnav a:hover {
+body.light-theme:has(.kbtest-page) .topnav a:hover {
 
     color: #202631;
 
@@ -1014,7 +1014,7 @@ body.light-theme .topnav a:hover {
         rgba(0, 0, 0, .04);
 }
 
-body.light-theme .topnav a.active {
+body.light-theme:has(.kbtest-page) .topnav a.active {
 
     color: #334155;
 
@@ -1079,19 +1079,19 @@ body.light-theme .key.tested:not(.pressed):hover {
         gap: 12px;
     }
 
-    .topnav {
+    body:has(.kbtest-page) .topnav {
 
         overflow-x: auto;
 
         scrollbar-width: none;
     }
 
-    .topnav::-webkit-scrollbar {
+    body:has(.kbtest-page) .topnav::-webkit-scrollbar {
 
         display: none;
     }
 
-    .topnav a {
+    body:has(.kbtest-page) .topnav a {
 
         padding: 0 10px;
 
@@ -1158,7 +1158,7 @@ body.light-theme .key.tested:not(.pressed):hover {
         display: none;
     }
 
-    .topnav a {
+    body:has(.kbtest-page) .topnav a {
 
         height: 34px;
 

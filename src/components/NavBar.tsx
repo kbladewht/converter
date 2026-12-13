@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
 
-export type PageId = "webuart" | "receiver" | "shortcuts" | "p42" | "kbtest";
+export type PageId = "webuart" | "receiver" | "shortcuts" | "kbtest";
 
 const items: { id: PageId; label: string }[] = [
     { id: "shortcuts", label: "⌨️ 键盘快捷键" },
     { id: "webuart", label: "🔌 有线转无线" },
-    { id: "p42", label: "P42 帮助" },
     { id: "receiver", label: "接收器驱动" },
     { id: "kbtest", label: "按键测试" },
 ];

@@ -69,13 +69,18 @@ body {
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
 .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--brand-accent); display: inline-block; }
 .brand-sub { color: var(--text-muted); font-weight: 500; font-size: 13px; margin-left: 4px; }
-.topnav { display: flex; gap: 4px; flex-wrap: wrap; }
+.topnav { display: flex; align-items: stretch; gap: 2px; height: 38px; flex-wrap: wrap; }
 .topnav a {
-    padding: 8px 14px; border-radius: 8px; color: var(--text-muted);
-    text-decoration: none; font-size: 14px; font-weight: 500; transition: all .15s;
+    display: flex; align-items: center; padding: 0 14px; border-radius: 6px 6px 0 0;
+    border-bottom: 2px solid transparent; color: var(--text-muted);
+    text-decoration: none; font-size: 13px; font-weight: 500; transition: all .15s;
 }
-.topnav a:hover { background: #30343b; color: var(--text); }
-.topnav a.active { background: var(--primary); color: var(--button-text); }
+.topnav a:hover { background: rgba(255,255,255,.05); color: var(--text); }
+.topnav a.active {
+    background: rgba(0,127,165,.16);
+    border-bottom-color: #00a8d8;
+    color: #31c5df;
+}
 .icon-btn {
     width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border);
     background: var(--surface); color: var(--text); cursor: pointer; font-size: 16px;
@@ -111,7 +116,11 @@ body.light-theme .terminal-bar,
 body.light-theme .sendbar { background: var(--surface); }
 body.light-theme .topnav a:hover,
 body.light-theme .icon-btn:hover { background: #eef2f6; }
-body.light-theme .topnav a.active { background: var(--primary); color: var(--button-text); }
+body.light-theme .topnav a.active {
+    background: rgba(0,127,165,.10);
+    border-bottom-color: #007fa5;
+    color: #007fa5;
+}
 body.light-theme .form-control { background: #ffffff; color: var(--text); }
 body.light-theme #log { background: #fbfcfd; color: #24292f; }
 body.light-theme * { scrollbar-color: #aab4c0 #edf1f5; }

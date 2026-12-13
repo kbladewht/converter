@@ -8,6 +8,10 @@ const systemCommands = [
     { cmd: "reset", label: "RESET", description: "重新启动设备" },
     { cmd: "dfu", label: "DFU", description: "进入固件更新模式" },
 ];
+const latencyLogCommands = [
+    { cmd: "latency_log on", label: "开启日志" },
+    { cmd: "latency_log off", label: "关闭日志" },
+];
 const channelCommands = [
     { cmd: "channel 0", label: "USB", icon: Usb },
     { cmd: "channel 1", label: "蓝牙1", icon: Bluetooth },
@@ -126,20 +130,20 @@ export default function WebUartPage() {
 
             <div className="layout webuart">
                 <aside className="sidebar">
-                    <section className="card">
-                        <div className="card-head">
+                    <section className="card serial-card">
+                        <div className="card-head serial-card-head">
                             <span className="card-title">串口连接</span>
                             <span className={`status ${connected ? "status-on" : "status-off"}`}>
                                 {connected ? "已连接" : "未连接"}
                             </span>
+                            <button
+                                id="connect"
+                                className="btn btn-primary serial-connect-button"
+                                onClick={() => (connected ? void close() : void open(true))}
+                            >
+                                {connected ? "断开串口" : "连接串口"}
+                            </button>
                         </div>
-                        <button
-                            id="connect"
-                            className="btn btn-primary btn-block"
-                            onClick={() => (connected ? void close() : void open(true))}
-                        >
-                            {connected ? "断开串口" : "连接串口"}
-                        </button>
                     </section>
 
                     <section className="card device-id-card">
@@ -164,6 +168,20 @@ export default function WebUartPage() {
                                     <span className="system-command-label">{label}</span>
                                 </button>
                             ))}
+                        </div>
+                        <div className="latency-log-setting">
+                            <span className="latency-log-title">日志设置</span>
+                            <div className="latency-log-grid">
+                                {latencyLogCommands.map(({ cmd, label }) => (
+                                    <button
+                                        key={cmd}
+                                        className="cmd cmd-system latency-log-button"
+                                        onClick={() => void runCommand(cmd)}
+                                    >
+                                        {label}
+                                    </button>
+                                ))}
+                            </div>
                         </div>
                     </section>
 

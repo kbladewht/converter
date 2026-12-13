@@ -92,6 +92,27 @@
     margin-bottom: 14px;
 }
 
+.webuart .serial-card {
+    padding: 12px 14px;
+}
+
+.webuart .serial-card-head {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0;
+}
+
+.webuart .serial-connect-button {
+    justify-self: end;
+    width: auto;
+    min-width: 92px;
+    height: 32px;
+    padding: 0 12px;
+    white-space: nowrap;
+}
+
 .webuart .card-title {
     font-size: 12px;
     letter-spacing: .08em;
@@ -134,6 +155,32 @@
     border: 0;
     border-radius: 0;
     background: transparent;
+}
+
+.webuart .latency-log-setting {
+    display: grid;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+}
+
+.webuart .latency-log-title {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.webuart .latency-log-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.webuart .latency-log-button {
+    min-width: 0;
+    padding: 0 8px;
+    font-size: 11px;
 }
 
 .webuart .system-command {

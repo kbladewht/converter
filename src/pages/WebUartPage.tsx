@@ -77,6 +77,7 @@ export default function WebUartPage() {
 
     const { connected, open, close, send } = useSerial(onLine);
 
+    
     useEffect(() => {
         if (!connected) {
             setActiveChannel("");

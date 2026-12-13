@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Bluetooth, Check, RadioTower, RotateCcw, Usb, X } from "lucide-react";
+import { Bluetooth, Cable, Check, RadioTower, RotateCcw, Usb, X } from "lucide-react";
 import { useSerial } from "../hooks/useSerial";
 import { appendLogLine } from "../utils/log";
 
@@ -110,7 +110,9 @@ export default function WebUartPage() {
         <div className="webuart-page">
             <header className="webuart-header">
                 <div className="webuart-heading">
-                    <span className="webuart-heading-icon" aria-hidden="true">⌁</span>
+                    <span className="webuart-heading-icon" aria-hidden="true">
+                        <Cable size={22} strokeWidth={2} />
+                    </span>
                     <div>
                         <h1>有线转无线</h1>
                         <p>串口连接、设备管理与通道切换</p>

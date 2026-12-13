@@ -29,8 +29,10 @@
     border-radius: 8px;
     background: #eef2f6;
     color: #334155;
-    font-size: 23px;
-    font-weight: 700;
+}
+
+.webuart-heading-icon svg {
+    display: block;
 }
 
 .webuart-heading h1 {

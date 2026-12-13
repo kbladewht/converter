@@ -40,7 +40,8 @@ export default function WebUartPage() {
     const [deviceIdRequested, setDeviceIdRequested] = useState(false);
     const [activated, setActivated] = useState(false);
     const [mode, setMode] = useState<"direct" | "mapping" | null>(null);
-    const [activeChannel, setActiveChannel] = useState("0");
+    const [activeChannel, setActiveChannel] = useState("");
+    const [mouseInterval, setMouseInterval] = useState("");
     const [channelExpanded, setChannelExpanded] = useState(false);
     const logRef = useRef<HTMLTextAreaElement>(null);
 
@@ -60,12 +61,28 @@ export default function WebUartPage() {
         if (modeMatch && (modeMatch[1] === "direct" || modeMatch[1] === "mapping")) {
             setMode(modeMatch[1]);
         }
-        const channelMatch = clean.match(/channel(?:=|\s+)([^\s]+)/i);
+        const channelMatch = clean.match(/\bchannel(?:\s*[:=]\s*|\s+)(0|1|2|3|4|ota)\b/i);
         if (channelMatch) setActiveChannel(channelMatch[1].toLowerCase());
+        const wirelessMatch = clean.match(/\bwireless\s*[:=]\s*([^\s]+)/i);
+        if (!channelMatch && wirelessMatch && wirelessMatch[1].toUpperCase() === "RADIO") {
+            setActiveChannel("4");
+        }
+        const mouseIntervalMatch = clean.match(/\bmouse_interval(?:_ms)?(?:\s*[:=]\s*|\s+)(\d+)(?:\s*ms)?\b/i);
+        if (mouseIntervalMatch) {
+            const interval = Number(mouseIntervalMatch[1]);
+            if (interval >= 0 && interval <= 10) setMouseInterval(String(interval));
+        }
         setLog((previous) => appendLogLine(previous, clean));
     }, []);
 
     const { connected, open, close, send } = useSerial(onLine);
+
+    useEffect(() => {
+        if (!connected) {
+            setActiveChannel("");
+            setMouseInterval("");
+        }
+    }, [connected]);
 
     useEffect(() => {
         if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight;
@@ -194,6 +211,23 @@ export default function WebUartPage() {
                                     </button>
                                 ))}
                             </div>
+                            <label className="mouse-interval-setting">
+                                <span className="latency-log-title">鼠标发送间隔</span>
+                                <select
+                                    className="mouse-interval-select"
+                                    value={mouseInterval}
+                                    onChange={(event) => {
+                                        const interval = event.target.value;
+                                        setMouseInterval(interval);
+                                        if (interval !== "") void runCommand(`mouse_interval ${interval}`);
+                                    }}
+                                >
+                                    <option value="" disabled>选择间隔</option>
+                                    {Array.from({ length: 11 }, (_, interval) => (
+                                        <option key={interval} value={interval}>{interval} ms</option>
+                                    ))}
+                                </select>
+                            </label>
                         </div>
                     </section>
 

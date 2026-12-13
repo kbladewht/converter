@@ -257,6 +257,33 @@
     font-size: 11px;
 }
 
+.webuart .mouse-interval-setting {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(100px, 42%);
+    align-items: center;
+    gap: 10px;
+    margin-top: 2px;
+}
+
+.webuart .mouse-interval-select {
+    width: 100%;
+    min-width: 0;
+    height: 34px;
+    padding: 0 9px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 12px;
+    box-sizing: border-box;
+}
+
+.webuart .mouse-interval-select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
 .webuart .system-command {
     width: 100%;
     min-height: 42px;
@@ -387,6 +414,12 @@
     color: #334155;
     font-size: 12px;
     text-align: right;
+}
+
+body:not(.light-theme) .webuart .activation-banner {
+    border-color: #3a414b;
+    background: #24282e;
+    color: #8b93a1;
 }
 
 .webuart .device-id-card .card-head {

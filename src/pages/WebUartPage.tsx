@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Bluetooth, Cable, Check, RadioTower, RotateCcw, Usb, X } from "lucide-react";
+import { Bluetooth, Cable, Check, ChevronDown, RadioTower, RotateCcw, Usb, X } from "lucide-react";
 import { useSerial } from "../hooks/useSerial";
 import { appendLogLine } from "../utils/log";
 
@@ -9,8 +9,8 @@ const systemCommands = [
     { cmd: "dfu", label: "DFU", description: "进入固件更新模式" },
 ];
 const latencyLogCommands = [
-    { cmd: "latency_log on", label: "开启日志" },
-    { cmd: "latency_log off", label: "关闭日志" },
+    { cmd: "latency_log on", label: "开启鼠标延迟日志" },
+    { cmd: "latency_log off", label: "关闭鼠标延迟日志" },
 ];
 const channelCommands = [
     { cmd: "channel 0", label: "USB", icon: Usb },
@@ -37,9 +37,11 @@ export default function WebUartPage() {
     const [log, setLog] = useState("");
     const [input, setInput] = useState("");
     const [deviceId, setDeviceId] = useState("");
+    const [deviceIdRequested, setDeviceIdRequested] = useState(false);
     const [activated, setActivated] = useState(false);
     const [mode, setMode] = useState<"direct" | "mapping" | null>(null);
     const [activeChannel, setActiveChannel] = useState("0");
+    const [channelExpanded, setChannelExpanded] = useState(false);
     const logRef = useRef<HTMLTextAreaElement>(null);
 
     const appendLog = useCallback((text: string) => {
@@ -97,6 +99,7 @@ export default function WebUartPage() {
             alert("请先连接串口");
             return;
         }
+        setDeviceIdRequested(true);
         void runCommand("ID");
     };
 
@@ -133,15 +136,22 @@ export default function WebUartPage() {
                     <section className="card serial-card">
                         <div className="card-head serial-card-head">
                             <span className="card-title">串口连接</span>
-                            <span className={`status ${connected ? "status-on" : "status-off"}`}>
-                                {connected ? "已连接" : "未连接"}
+                            <span className={`serial-status ${connected ? "serial-status-connected" : "serial-status-disconnected"}`}>
+                                <span className="serial-status-dot" aria-hidden="true" />
+                                <span>{connected ? "已连接" : "未连接"}</span>
                             </span>
                             <button
                                 id="connect"
                                 className="btn btn-primary serial-connect-button"
+                                title={connected ? "断开串口" : "连接串口"}
+                                aria-label={connected ? "断开串口" : "连接串口"}
                                 onClick={() => (connected ? void close() : void open(true))}
                             >
-                                {connected ? "断开串口" : "连接串口"}
+                                {connected ? (
+                                    <X size={17} strokeWidth={2.4} aria-hidden="true" />
+                                ) : (
+                                    <Cable size={18} strokeWidth={2.2} aria-hidden="true" />
+                                )}
                             </button>
                         </div>
                     </section>
@@ -151,7 +161,9 @@ export default function WebUartPage() {
                             <span className="card-title">设备 ID</span>
                             <button className="device-id-action" onClick={readDeviceId}>获取设备 ID</button>
                         </div>
-                        <div className="device-id" title="激活设备 ID">{deviceId || "--"}</div>
+                        {deviceIdRequested && (
+                            <div className="device-id" title="激活设备 ID">{deviceId || "--"}</div>
+                        )}
                     </section>
 
                     <section className="card system-command-card">
@@ -204,26 +216,44 @@ export default function WebUartPage() {
                         </div>
                     </section>
 
-                    <section className="card">
-                        <div className="card-head"><span className="card-title">通道切换</span></div>
-                        <div className="cmd-grid cmd-grid-channels">
-                            {channelCommands.map(({ cmd, label, icon: ChannelIcon }) => {
-                                const channelValue = cmd.startsWith("channel ") ? cmd.slice("channel ".length) : cmd;
-                                const selected = activeChannel === channelValue;
-                                return (
-                                    <button
-                                        key={cmd}
-                                        className={`cmd cmd-channel ${selected ? "channel-selected" : ""}`}
-                                        aria-pressed={selected}
-                                        onClick={() => void runCommand(cmd)}
-                                    >
-                                        <ChannelIcon className="channel-icon" size={16} strokeWidth={2.2} aria-hidden="true" />
-                                        <span>{label}</span>
-                                        {selected && <Check className="channel-check" size={15} strokeWidth={2.6} aria-hidden="true" />}
-                                    </button>
-                                );
-                            })}
+                    <section className="card channel-card">
+                        <div className="card-head channel-card-head">
+                            <button
+                                className="channel-card-toggle"
+                                type="button"
+                                aria-expanded={channelExpanded}
+                                aria-controls="channel-command-list"
+                                onClick={() => setChannelExpanded((expanded) => !expanded)}
+                            >
+                                <span className="card-title">通道切换</span>
+                                <ChevronDown
+                                    className={channelExpanded ? "channel-toggle-icon channel-toggle-icon-open" : "channel-toggle-icon"}
+                                    size={16}
+                                    strokeWidth={2}
+                                    aria-hidden="true"
+                                />
+                            </button>
                         </div>
+                        {channelExpanded && (
+                            <div id="channel-command-list" className="cmd-grid cmd-grid-channels">
+                                {channelCommands.map(({ cmd, label, icon: ChannelIcon }) => {
+                                    const channelValue = cmd.startsWith("channel ") ? cmd.slice("channel ".length) : cmd;
+                                    const selected = activeChannel === channelValue;
+                                    return (
+                                        <button
+                                            key={cmd}
+                                            className={`cmd cmd-channel ${selected ? "channel-selected" : ""}`}
+                                            aria-pressed={selected}
+                                            onClick={() => void runCommand(cmd)}
+                                        >
+                                            <ChannelIcon className="channel-icon" size={16} strokeWidth={2.2} aria-hidden="true" />
+                                            <span>{label}</span>
+                                            {selected && <Check className="channel-check" size={15} strokeWidth={2.6} aria-hidden="true" />}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        )}
                     </section>
                 </aside>
 

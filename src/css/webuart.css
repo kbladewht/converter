@@ -98,19 +98,58 @@
 
 .webuart .serial-card-head {
     display: grid;
-    grid-template-columns: auto auto 1fr;
+    grid-template-columns: minmax(0, 1fr) auto auto;
     align-items: center;
     gap: 8px;
     margin-bottom: 0;
 }
 
+.webuart .serial-card-head .card-title {
+    white-space: nowrap;
+}
+
+.webuart .serial-card-head .serial-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: max-content;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.webuart .serial-status-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: #94a3b8;
+}
+
+.webuart .serial-status-connected {
+    color: var(--success);
+}
+
+.webuart .serial-status-connected .serial-status-dot {
+    background: var(--success);
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, .13);
+}
+
+.webuart .serial-status-disconnected {
+    color: var(--text-muted);
+}
+
 .webuart .serial-connect-button {
     justify-self: end;
-    width: auto;
-    min-width: 92px;
+    width: 32px;
+    min-width: 32px;
     height: 32px;
-    padding: 0 12px;
-    white-space: nowrap;
+    padding: 0;
+    display: grid;
+    place-items: center;
 }
 
 .webuart .card-title {
@@ -136,6 +175,41 @@
 .webuart .cmd-grid-channels {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
+}
+
+.webuart .channel-card-head {
+    margin-bottom: 0;
+}
+
+.webuart .channel-card-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.webuart .channel-card-toggle:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+.webuart .channel-toggle-icon {
+    color: var(--text-muted);
+    transition: transform .2s ease;
+}
+
+.webuart .channel-toggle-icon-open {
+    transform: rotate(180deg);
+}
+
+.webuart .channel-card .cmd-grid-channels {
+    margin-top: 14px;
 }
 
 .webuart .system-command-card {

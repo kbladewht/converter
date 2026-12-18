@@ -18,6 +18,7 @@ const channelCommands = [
     { cmd: "channel 2", label: "蓝牙2", icon: Bluetooth },
     { cmd: "channel 3", label: "蓝牙3", icon: Bluetooth },
     { cmd: "channel 4", label: "2.4G", icon: RadioTower },
+    { cmd: "channel 5", label: "Unify2.4G", icon: RadioTower },
     { cmd: "channel ota", label: "OTA", icon: RotateCcw },
     { cmd: "unpair", label: "删除配对", icon: X },
 ];
@@ -61,11 +62,28 @@ export default function WebUartPage() {
         if (modeMatch && (modeMatch[1] === "direct" || modeMatch[1] === "mapping")) {
             setMode(modeMatch[1]);
         }
-        const channelMatch = clean.match(/\bchannel(?:\s*[:=]\s*|\s+)(0|1|2|3|4|ota)\b/i);
+        const channelMatch = clean.match(/\bchannel(?:\s*[:=]\s*|\s+)(0|1|2|3|4|5|ota)\b/i);
         if (channelMatch) setActiveChannel(channelMatch[1].toLowerCase());
         const wirelessMatch = clean.match(/\bwireless\s*[:=]\s*([^\s]+)/i);
-        if (!channelMatch && wirelessMatch && wirelessMatch[1].toUpperCase() === "RADIO") {
-            setActiveChannel("4");
+        if (!channelMatch && wirelessMatch) {
+            const value = wirelessMatch[1].toUpperCase().replace(/[^A-Z0-9._]/g, "");
+            const ble = value.match(/^BLE([1-3])$/);
+            if (ble) {
+                setActiveChannel(ble[1]);
+            } else if (value === "USB") {
+                setActiveChannel("0");
+            } else if (value === "OTA") {
+                setActiveChannel("ota");
+            } else if (value === "2.4G" || value === "24G" || value === "RADIO") {
+                setActiveChannel("4");
+            } else if (
+                value === "UNIFY_RADIO" ||
+                value === "UNIFYRADIO" ||
+                value === "UNIFY" ||
+                value === "UNIFY24G"
+            ) {
+                setActiveChannel("5");
+            }
         }
         const mouseIntervalMatch = clean.match(/\bmouse_interval(?:_ms)?(?:\s*[:=]\s*|\s+)(\d+)(?:\s*ms)?\b/i);
         if (mouseIntervalMatch) {

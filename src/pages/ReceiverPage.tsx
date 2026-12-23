@@ -104,7 +104,7 @@ export default function ReceiverPage() {
                     <button
                         id="connect"
                         className="btn btn-primary btn-block"
-                        onClick={() => (connected ? void close() : void open(true))}
+                        onClick={() => (connected ? void close() : void open())}
                     >
                         {connected ? "断开串口" : "连接串口"}
                     </button>

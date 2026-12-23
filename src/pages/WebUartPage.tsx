@@ -181,7 +181,7 @@ export default function WebUartPage() {
                                 className="btn btn-primary serial-connect-button"
                                 title={connected ? "断开串口" : "连接串口"}
                                 aria-label={connected ? "断开串口" : "连接串口"}
-                                onClick={() => (connected ? void close() : void open(true))}
+                                onClick={() => (connected ? void close() : void open())}
                             >
                                 {connected ? (
                                     <X size={17} strokeWidth={2.4} aria-hidden="true" />

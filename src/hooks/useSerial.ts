@@ -13,20 +13,10 @@ export function useSerial(onLine?: LineHandler) {
     const writerRef = useRef<WritableStreamDefaultWriter<Uint8Array> | null>(null);
     const bufferRef = useRef("");
     const onLineRef = useRef(onLine);
-    const timerRef = useRef<number | null>(null);
     const connectingRef = useRef(false);
     const disposedRef = useRef(false);
-    const autoReconnectRef = useRef(true);
 
     onLineRef.current = onLine;
-
-    const clearTimer = () => {
-        if (timerRef.current !== null) {
-            window.clearInterval(timerRef.current);
-            window.clearTimeout(timerRef.current);
-            timerRef.current = null;
-        }
-    };
 
     const release = async () => {
         try {
@@ -50,18 +40,6 @@ export function useSerial(onLine?: LineHandler) {
         readerRef.current = null;
         writerRef.current = null;
         portRef.current = null;
-    };
-
-    const scheduleReconnect = () => {
-        if (disposedRef.current || !autoReconnectRef.current || timerRef.current !== null) return;
-        if (!("serial" in navigator)) return;
-        timerRef.current = window.setInterval(() => {
-            if (portRef.current || connectingRef.current) {
-                clearTimer();
-                return;
-            }
-            void open(false, false);
-        }, 1000);
     };
 
     const readLoop = async () => {
@@ -91,25 +69,17 @@ export function useSerial(onLine?: LineHandler) {
         if (!disposedRef.current && portRef.current) {
             await release();
             setConnected(false);
-            scheduleReconnect();
         }
     };
 
-    const open = async (forceSelect = false, allowPrompt = true) => {
+    const open = async () => {
         if (connectingRef.current || disposedRef.current || !("serial" in navigator)) return;
 
         connectingRef.current = true;
         setConnecting(true);
-        clearTimer();
-        autoReconnectRef.current = true;
 
         try {
-            const ports = forceSelect ? [] : await navigator.serial.getPorts();
-            if (ports.length === 0 && !forceSelect && !allowPrompt && !portRef.current) return;
-            const port = portRef.current ?? (ports.length > 0 && !forceSelect
-                ? ports[0]
-                : await navigator.serial.requestPort());
-
+            const port = await navigator.serial.requestPort();
             await port.open({ baudRate: BAUD_RATE });
             portRef.current = port;
             writerRef.current = port.writable?.getWriter() ?? null;
@@ -121,7 +91,6 @@ export function useSerial(onLine?: LineHandler) {
             console.log("open uart fail", error);
             await release();
             setConnected(false);
-            scheduleReconnect();
         } finally {
             connectingRef.current = false;
             setConnecting(false);
@@ -129,8 +98,6 @@ export function useSerial(onLine?: LineHandler) {
     };
 
     const close = async () => {
-        autoReconnectRef.current = false;
-        clearTimer();
         await release();
         setConnected(false);
     };
@@ -148,17 +115,13 @@ export function useSerial(onLine?: LineHandler) {
             if (event.target !== portRef.current) return;
             void release().then(() => {
                 setConnected(false);
-                scheduleReconnect();
             });
         };
         navigator.serial.addEventListener("disconnect", onDisconnect);
 
-        void open(false, false);
-
         return () => {
             disposedRef.current = true;
             navigator.serial.removeEventListener("disconnect", onDisconnect);
-            clearTimer();
             void release();
         };
     }, []);

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Bluetooth, Cable, Check, ChevronDown, RadioTower, RotateCcw, Usb, X } from "lucide-react";
+import GuideButton from "../components/GuideButton";
 import { useSerial } from "../hooks/useSerial";
 import { appendLogLine } from "../utils/log";
 
@@ -164,6 +165,7 @@ export default function WebUartPage() {
                 <div className="webuart-header-meta" aria-label="工具信息">
                     <span>本地工具</span>
                     <span>Web Serial</span>
+                    <GuideButton />
                 </div>
             </header>
 

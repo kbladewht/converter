@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "node scripts/build-guide.mjs && tsc && vite build",
+    "guide:pdf": "node scripts/build-guide.mjs && node scripts/export-guide-pdf.mjs",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview"
   },

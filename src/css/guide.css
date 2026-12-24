@@ -54,6 +54,28 @@
     color: var(--text);
 }
 
+.guide-head-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.guide-download {
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.guide-download:hover {
+    color: var(--text);
+    background: var(--primary-hover);
+}
+
 .guide-close {
     width: 32px;
     height: 32px;

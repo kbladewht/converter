@@ -212,6 +212,28 @@ body.light-theme *::-webkit-scrollbar-thumb:hover { background: #8895a5; }
     color: var(--text);
 }
 
+.guide-head-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.guide-download {
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.guide-download:hover {
+    color: var(--text);
+    background: var(--primary-hover);
+}
+
 .guide-close {
     width: 32px;
     height: 32px;
@@ -349,11 +371,32 @@ body.light-theme .guide-dialog-body a {
 
 
 body { padding: 24px 16px 48px; }
+.guide-toolbar { max-width: 860px; margin: 0 auto 12px; display: flex; justify-content: flex-end; gap: 8px; }
+.guide-toolbar a, .guide-toolbar button {
+    padding: 7px 14px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600;
+    text-decoration: none; cursor: pointer;
+}
+.guide-toolbar a:hover, .guide-toolbar button:hover { background: var(--primary-hover); color: var(--button-text); }
 .guide-page { max-width: 860px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 28px 32px 40px; box-shadow: var(--shadow); }
 @media (max-width: 600px) { .guide-page { padding: 18px 20px 28px; } }
+@media print {
+    @page { size: A4; margin: 14mm 12mm; }
+    body { padding: 0; background: #fff; }
+    .guide-toolbar { display: none; }
+    .guide-page { max-width: none; border: none; border-radius: 0; padding: 0; box-shadow: none; background: #fff; color: #111; }
+    .guide-dialog-body img { max-width: 100%; break-inside: avoid; }
+    .guide-dialog-body h1, .guide-dialog-body h2, .guide-dialog-body h3 { break-after: avoid; }
+    .guide-dialog-body pre, .guide-dialog-body table, .guide-dialog-body blockquote { break-inside: avoid; }
+    .guide-dialog-body a { color: #111; }
+}
 </style>
 </head>
 <body>
+  <div class="guide-toolbar">
+    <a href="./custumer_guide.pdf" download="HID Wireless Converter 使用指南.pdf">下载 PDF</a>
+    <button type="button" onclick="window.print()">打印 / 另存为 PDF</button>
+  </div>
   <main class="guide-page guide-dialog-body"><h1>HID Wireless Converter 使用指南</h1>
 <p>本工具用来配置「有线转无线」转换器：查看设备状态、激活设备、切换连接通道和键盘模式等。按下面步骤操作即可。</p>
 <h2>一、产品介绍</h2>

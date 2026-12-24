@@ -45,7 +45,16 @@ export default function GuideButton() {
                         onClick={(event) => event.stopPropagation()}
                     >
                         <div className="guide-dialog-head">
-                            <span>帮助文档</span>
+                            <div className="guide-head-title">
+                                <span>帮助文档</span>
+                                <a
+                                    className="guide-download"
+                                    href={`${import.meta.env.BASE_URL}guide/custumer_guide.pdf`}
+                                    download="HID Wireless Converter 使用指南.pdf"
+                                >
+                                    导出 PDF
+                                </a>
+                            </div>
                             <button
                                 type="button"
                                 className="guide-close"

@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HID Wireless Converter 使用指南</title>
+  <style>:root {
+    --bg: #181a1f;
+    --surface: #22252b;
+    --border: #3a3f48;
+    --text: #e6e6e6;
+    --text-muted: #9da3ae;
+    --primary: #343a42;
+    --primary-hover: #444b55;
+    --success: #2e7d32;
+    --danger: #d93025;
+    --button-text: #f0f3f6;
+    --brand-accent: #7ee787;
+    --surface-alt: #292d34;
+    --focus: #94a3b8;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    --topbar-h: 52px;
+}
+
+* { box-sizing: border-box; }
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #555d69 #1b1e23;
+}
+
+*::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+    background: #1b1e23;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: #555d69;
+    border: 2px solid #1b1e23;
+    border-radius: 6px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: #707986;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* ============ Shared top navigation ============ */
+.topbar {
+    height: var(--topbar-h);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: auto;
+}
+.topbar-inner {
+    max-width: 1400px; margin: 0 auto; height: 100%;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 18px; gap: 16px;
+}
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
+.brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--brand-accent); display: inline-block; }
+.brand-sub { color: var(--text-muted); font-weight: 500; font-size: 13px; margin-left: 4px; }
+.topnav { display: flex; align-items: stretch; gap: 2px; height: 38px; flex-wrap: wrap; }
+.topnav a {
+    display: flex; align-items: center; padding: 0 14px; border-radius: 6px 6px 0 0;
+    border-bottom: 2px solid transparent; color: var(--text-muted);
+    text-decoration: none; font-size: 13px; font-weight: 500; transition: all .15s;
+}
+.topnav a:hover { background: rgba(255,255,255,.05); color: var(--text); }
+.topnav a.active {
+    background: rgba(0,127,165,.16);
+    border-bottom-color: #00a8d8;
+    color: #31c5df;
+}
+.icon-btn {
+    width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); cursor: pointer; font-size: 16px;
+}
+.icon-btn:hover { background: #30343b; }
+
+/* ============ Light theme ============ */
+body.light-theme {
+    --bg: #edf1f5;
+    --surface: #ffffff;
+    --surface-alt: #f7f9fb;
+    --border: #d8dee7;
+    --text: #1f2937;
+    --text-muted: #64748b;
+    --primary: #334155;
+    --primary-hover: #1f2937;
+    --button-text: #ffffff;
+    --brand-accent: #334155;
+    --focus: #94a3b8;
+    --shadow: 0 1px 2px rgba(15,23,42,.04), 0 4px 12px rgba(15,23,42,.05);
+    --shadow-md: 0 10px 28px rgba(15,23,42,.10);
+    background: linear-gradient(180deg, #f8fafc 0, #edf1f5 360px);
+    background-attachment: fixed;
+}
+body.light-theme .topbar {
+    background: #ffffff;
+    border-bottom-color: var(--border);
+    box-shadow: none;
+    backdrop-filter: none;
+}
+body.light-theme .topbar,
+body.light-theme .terminal-bar,
+body.light-theme .sendbar { background: var(--surface); }
+body.light-theme .topnav a:hover,
+body.light-theme .icon-btn:hover { background: #eef2f6; }
+body.light-theme .topnav a.active {
+    background: rgba(0,127,165,.10);
+    border-bottom-color: #007fa5;
+    color: #007fa5;
+}
+body.light-theme .form-control { background: #ffffff; color: var(--text); }
+body.light-theme #log { background: #fbfcfd; color: #24292f; }
+body.light-theme * { scrollbar-color: #aab4c0 #edf1f5; }
+body.light-theme *::-webkit-scrollbar-track { background: #edf1f5; }
+body.light-theme *::-webkit-scrollbar-thumb { background: #aab4c0; border-color: #edf1f5; }
+body.light-theme *::-webkit-scrollbar-thumb:hover { background: #8895a5; }
+
+@media (max-width: 900px) {
+    .topbar-inner { flex-wrap: wrap; height: auto; padding: 8px 12px; }
+    .topbar { height: auto; }
+}
+
+.guide-trigger {
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: all .15s;
+}
+
+.guide-trigger:hover {
+    background: var(--primary-hover);
+    color: var(--button-text);
+    border-color: var(--primary);
+}
+
+.guide-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(3px);
+}
+
+.guide-dialog {
+    width: min(860px, 100%);
+    max-height: 86vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+}
+
+.guide-dialog-head {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.guide-close {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.guide-close:hover {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.guide-dialog-body {
+    overflow-y: auto;
+    padding: 22px 28px 32px;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.guide-dialog-body h1 {
+    margin: 0 0 18px;
+    font-size: 22px;
+    color: var(--text);
+}
+
+.guide-dialog-body h2 {
+    margin: 26px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    font-size: 17px;
+    color: var(--text);
+}
+
+.guide-dialog-body h3 {
+    margin: 18px 0 8px;
+    font-size: 15px;
+}
+
+.guide-dialog-body p,
+.guide-dialog-body ul,
+.guide-dialog-body ol {
+    margin: 8px 0;
+}
+
+.guide-dialog-body ul,
+.guide-dialog-body ol {
+    padding-left: 22px;
+}
+
+.guide-dialog-body li {
+    margin: 4px 0;
+}
+
+.guide-dialog-body a {
+    color: #7ee787;
+}
+
+body.light-theme .guide-dialog-body a {
+    color: #1a7f37;
+}
+
+.guide-dialog-body code {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 12.5px;
+}
+
+.guide-dialog-body pre {
+    margin: 12px 0;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    overflow-x: auto;
+}
+
+.guide-dialog-body pre code {
+    padding: 0;
+    background: transparent;
+}
+
+.guide-dialog-body table {
+    width: 100%;
+    margin: 12px 0;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.guide-dialog-body th,
+.guide-dialog-body td {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+}
+
+.guide-dialog-body th {
+    background: var(--bg);
+    font-weight: 600;
+}
+
+.guide-dialog-body img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 14px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.guide-dialog-body blockquote {
+    margin: 12px 0;
+    padding: 8px 14px;
+    border-left: 3px solid var(--primary);
+    background: var(--bg);
+    color: var(--text-muted);
+}
+
+@media (max-width: 600px) {
+    .guide-overlay { padding: 10px; }
+    .guide-dialog-body { padding: 16px 18px 24px; }
+}
+
+
+body { padding: 24px 16px 48px; }
+.guide-page { max-width: 860px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 28px 32px 40px; box-shadow: var(--shadow); }
+@media (max-width: 600px) { .guide-page { padding: 18px 20px 28px; } }
+</style>
+</head>
+<body>
+  <main class="guide-page guide-dialog-body"><h1>HID Wireless Converter 使用指南</h1>
+<p>本工具用来配置「有线转无线」转换器：查看设备状态、激活设备、切换连接通道和键盘模式等。按下面步骤操作即可。</p>
+<h2>一、产品介绍</h2>
+<p><img src="./product.png" alt="转换器实物图"></p>
+<p>这是一款不带外壳的裸板转换器，用来把有线 USB 键盘/鼠标变成无线连接：</p>
+<ul>
+<li><strong>Type-C 端（电脑 USB）</strong>：插 USB 线连接电脑（同时给转换器供电，并通过串口进行配置）</li>
+<li><strong>USB-A 母口（键盘/鼠标）</strong>：接键盘或鼠标的 USB-A 插头</li>
+<li>板上还带有电池接口和无线模块，负责供电与无线收发</li>
+</ul>
+<p>连接好后，可以在页面里选择让键盘/鼠标通过蓝牙、2.4G 或优联 2.4G 与电脑/接收器通信，也可以切回 USB 有线模式。</p>
+<blockquote>
+<p>裸板使用时请避免接触金属物体，防止短路。</p>
+</blockquote>
+<h3>带外壳版本</h3>
+<p><img src="./product-case.jpg" alt="带外壳实物图"></p>
+<p>带外壳版本同样用 Type-C 接电脑、USB-A 母口接键盘/鼠标，红黑线为电池连接线。侧面的<strong>蓝色部件是开关</strong>，使用前请确认开关已打开。</p>
+<h2>二、准备工作</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>浏览器</td>
+<td>使用 Chrome 或 Edge（其他浏览器可能无法连接串口）</td>
+</tr>
+<tr>
+<td>打开方式</td>
+<td>访问 <a href="https://kbladewht.github.io/converter/">https://kbladewht.github.io/converter/</a></td>
+</tr>
+<tr>
+<td>硬件</td>
+<td>转换器通过 USB 线连接到电脑，并已上电</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>每次打开或刷新页面后，都需要重新连接一次串口。</p>
+</blockquote>
+<h2>三、连接设备</h2>
+<ol>
+<li><p>把转换器通过 USB 线插到电脑上。Windows 可能弹出「将新设备连接到 DELL」，在「输入」下看到 <code>J20-Conveter V4</code>（带绿色圆点）即表示设备已识别，关闭该窗口即可：</p>
+<p><img src="./usb-device.png" alt="USB 设备识别"></p>
+</li>
+<li><p>打开 <a href="https://kbladewht.github.io/converter/">https://kbladewht.github.io/converter/</a>，进入「有线转无线」页面。此时「串口连接」显示「未连接」：</p>
+<p><img src="./step-connect-idle.png" alt="未连接状态"></p>
+</li>
+<li><p>点击「串口连接」卡片右侧的插头图标。</p>
+</li>
+<li><p>在弹出的窗口中选择转换器对应的端口（图中为 <code>pico_u2u (COM1125)</code>），点「连接」：</p>
+<p><img src="./step-port-picker.png" alt="选择串口设备"></p>
+</li>
+<li><p>状态显示为绿色「已连接」，右侧会出现设备信息和运行状态，左侧按钮也会自动显示当前设置：</p>
+<p><img src="./step-connect.png" alt="已连接状态"></p>
+</li>
+</ol>
+<p>完整界面：</p>
+<p><img src="./webuart-connected.png" alt="连接成功后的界面"></p>
+<h2>四、激活设备</h2>
+<p><strong>已激活的设备</strong>：页面右下角显示 <code>Activated</code>，不需要再做任何激活操作。</p>
+<p><img src="./step-activated.png" alt="已激活状态"></p>
+<p><strong>未激活的设备</strong>：设备出厂默认是激活状态，通常无需操作。如果页面右下角出现输入框和「激活」按钮，说明需要激活，可私信卖家索要激活签名；拿到后粘贴到输入框，点「激活」（或按回车）即可。签名请完整复制，不要带空格或多余字符。</p>
+<p><img src="./step-activate-input.png" alt="激活输入框"></p>
+<p>如果不知道设备 ID，点击左侧「设备 ID」卡片的「获取设备 ID」，ID 会显示出来；联系厂家获取激活签名时可能需要提供它。</p>
+<p><img src="./step-device-id.png" alt="获取设备 ID"></p>
+<h2>五、切换连接通道</h2>
+<p>点击左侧「通道切换」展开列表，当前正在使用的通道会自动高亮并带对勾。点击需要的通道即可切换：</p>
+<p><img src="./step-channel.png" alt="通道切换"></p>
+<table>
+<thead>
+<tr>
+<th>按钮</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>USB</td>
+<td>使用有线 USB 连接</td>
+</tr>
+<tr>
+<td>蓝牙1 / 蓝牙2 / 蓝牙3</td>
+<td>连接对应的蓝牙设备</td>
+</tr>
+<tr>
+<td>2.4G</td>
+<td>使用 2.4G 接收器</td>
+</tr>
+<tr>
+<td>Unify2.4G</td>
+<td>使用优联 2.4G 接收器</td>
+</tr>
+<tr>
+<td>OTA</td>
+<td>进入升级模式</td>
+</tr>
+<tr>
+<td>删除配对</td>
+<td>清除当前蓝牙配对，需要重新配对时使用</td>
+</tr>
+</tbody></table>
+<h2>六、切换键盘模式</h2>
+<p>「键盘模式」卡片中当前生效的模式会以绿色文字显示：</p>
+<p><img src="./step-mode.png" alt="键盘模式"></p>
+<ul>
+<li><strong>按键直通</strong>：按键直接传送，不做键位转换</li>
+<li><strong>映射模式</strong>：按键盘映射表工作（配合 Vial 改键使用）</li>
+</ul>
+<h2>七、常用设置与日志</h2>
+<ul>
+<li><strong>HELP / RESET / DFU</strong>：查看帮助、重启设备、进入固件升级模式。DFU 仅用于升级固件，平时请勿点击。</li>
+<li><strong>日志设置</strong>：可开启或关闭鼠标延迟日志；「鼠标发送间隔」可选 0～10 ms，数值越小响应越快。</li>
+<li><strong>终端输出</strong>：「清空」清除当前显示，「导出」把日志保存为文本文件，反馈问题时可发给售后。</li>
+</ul>
+<p><img src="./step-settings.png" alt="系统命令与日志设置"></p>
+<blockquote>
+<p>日志超过 100 行会自动只保留最近 10 行；需要完整记录请先点「导出」。</p>
+</blockquote>
+<h2>八、常见问题</h2>
+<ol>
+<li><strong>点连接没反应、没有弹出选择窗口</strong><ul>
+<li>请使用 Chrome 或 Edge，并访问 <a href="https://kbladewht.github.io/converter/">https://kbladewht.github.io/converter/</a>。</li>
+<li>确认 USB 线连接的是转换器的数据口，设备已上电。</li>
+<li>如果之前取消过授权，重新插拔 USB 后再试。</li>
+</ul>
+</li>
+<li><strong>提示「请先连接串口」</strong><ul>
+<li>先按上面步骤连接串口，连接成功后状态应显示绿色「已连接」。</li>
+</ul>
+</li>
+<li><strong>连接后没有设备信息</strong><ul>
+<li>确认选中的端口是转换器本身，可断开后重新选择。</li>
+</ul>
+</li>
+<li><strong>找不到「激活」按钮</strong><ul>
+<li>说明设备已激活（右下角显示 <code>Activated</code>），无需激活。固件出厂默认已经激活。</li>
+</ul>
+</li>
+<li><strong>切换通道后高亮没有马上变化</strong><ul>
+<li>等待片刻，设备状态同步后会自动更新。</li>
+</ul>
+</li>
+</ol>
+</main>
+</body>
+</html>

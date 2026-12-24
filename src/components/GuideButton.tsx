@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { X } from "lucide-react";
 import { marked } from "marked";
 import guideMarkdown from "../../custumer_guide.md?raw";
 
@@ -53,7 +52,7 @@ export default function GuideButton() {
                                 aria-label="关闭帮助文档"
                                 onClick={() => setOpen(false)}
                             >
-                                <X size={18} strokeWidth={2.2} aria-hidden="true" />
+                                ×
                             </button>
                         </div>
                         <div

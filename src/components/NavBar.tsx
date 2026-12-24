@@ -36,6 +36,13 @@ export default function NavBar({ current }: { current: PageId }) {
                             {item.label}
                         </a>
                     ))}
+                    <a
+                        href={`${import.meta.env.BASE_URL}guide/index.html`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        帮助文档
+                    </a>
                 </nav>
                 <div className="topbar-actions">
                     <button

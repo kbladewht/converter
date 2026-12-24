@@ -60,16 +60,18 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid var(--border);
+    border: none;
     border-radius: 8px;
-    background: var(--surface);
-    color: var(--text-muted);
+    background: transparent;
+    color: var(--text);
+    font-size: 24px;
+    line-height: 1;
     cursor: pointer;
 }
 
 .guide-close:hover {
-    background: var(--primary-hover);
-    color: var(--button-text);
+    background: var(--surface);
+    color: var(--text);
 }
 
 .guide-dialog-body {

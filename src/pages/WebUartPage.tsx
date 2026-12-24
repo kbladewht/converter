@@ -180,9 +180,9 @@ export default function WebUartPage() {
                             </span>
                             <button
                                 id="connect"
-                                className="btn btn-primary serial-connect-button"
-                                title={connected ? "断开串口" : "连接串口"}
-                                aria-label={connected ? "断开串口" : "连接串口"}
+                                className={`btn btn-primary serial-connect-button ${connected ? "" : "serial-connect-ready"}`}
+                                title={connected ? "断开串口" : "点击连接串口"}
+                                aria-label={connected ? "断开串口" : "点击连接串口"}
                                 onClick={() => (connected ? void close() : void open())}
                             >
                                 {connected ? (

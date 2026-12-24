@@ -152,6 +152,34 @@
     place-items: center;
 }
 
+.webuart .serial-connect-button.serial-connect-ready {
+    background: #d97706;
+    border-color: #f59e0b;
+    color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35);
+    animation: connect-pulse 1.4s ease-in-out infinite;
+}
+
+.webuart .serial-connect-button.serial-connect-ready svg {
+    animation: connect-icon-blink 1.4s ease-in-out infinite;
+}
+
+.webuart .serial-connect-button.serial-connect-ready:hover {
+    background: #ea8a0c;
+    border-color: #fbbf24;
+    color: #ffffff;
+}
+
+@keyframes connect-pulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35); }
+    50% { box-shadow: 0 0 0 7px rgba(245, 158, 11, 0.08); }
+}
+
+@keyframes connect-icon-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+}
+
 .webuart .card-title {
     font-size: 12px;
     letter-spacing: .08em;

@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 
-export type PageId = "webuart" | "receiver" | "shortcuts" | "kbtest";
+export type PageId = "webuart" | "receiver" | "kbtest";
 
 const items: { id: PageId; label: string }[] = [
-    { id: "shortcuts", label: "⌨️ 键盘快捷键" },
     { id: "webuart", label: "🔌 有线转无线" },
     { id: "receiver", label: "接收器驱动" },
     { id: "kbtest", label: "按键测试" },

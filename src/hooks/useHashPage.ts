@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { PageId } from "../components/NavBar";
 
-const pages: PageId[] = ["webuart", "receiver", "shortcuts", "kbtest"];
+const pages: PageId[] = ["webuart", "receiver", "kbtest"];
 
 export function pageFromHash(hash: string): PageId {
     const value = hash.replace(/^#\/?/, "").replace(/\.html$/, "");

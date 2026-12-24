@@ -93,6 +93,22 @@ body {
 }
 .icon-btn:hover { background: #30343b; }
 
+.topbar-github {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.topbar-github:hover { background: #30343b; color: var(--text); }
+
 /* ============ Light theme ============ */
 body.light-theme {
     --bg: #edf1f5;
@@ -121,7 +137,8 @@ body.light-theme .topbar,
 body.light-theme .terminal-bar,
 body.light-theme .sendbar { background: var(--surface); }
 body.light-theme .topnav a:hover,
-body.light-theme .icon-btn:hover { background: #eef2f6; }
+body.light-theme .icon-btn:hover,
+body.light-theme .topbar-github:hover { background: #eef2f6; }
 body.light-theme .topnav a.active {
     background: rgba(0,127,165,.10);
     border-bottom-color: #007fa5;

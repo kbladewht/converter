@@ -45,6 +45,15 @@ export default function NavBar({ current }: { current: PageId }) {
                     </a>
                 </nav>
                 <div className="topbar-actions">
+                    <a
+                        className="topbar-github"
+                        href="https://github.com/kbladewht/converter"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="GitHub 开源地址"
+                    >
+                        GitHub
+                    </a>
                     <button
                         id="themeToggle"
                         className="icon-btn"

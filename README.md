@@ -2,6 +2,8 @@
 
 前端已改造为 Vite + React + TypeScript 工程，结构与 `via-custom-ui-for-vial` 类似，可直接本地热更新调试。
 
+开源地址：https://github.com/kbladewht/converter
+
 ## 本地调试
 
 ```bash
